@@ -482,6 +482,17 @@ hr {
 #top.show { opacity: 0.9; pointer-events: auto; transform: none; }
 #top:hover { color: var(--link); border-color: var(--link); }
 
+/* 公式 CDN 全部失败时的提示条 */
+.mathwarn {
+  margin: 0;
+  padding: 0.7em 1.2em;
+  background: color-mix(in srgb, var(--alert-warning) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--alert-warning) 40%, transparent);
+  color: var(--alert-warning);
+  font-size: 0.88em;
+  text-align: center;
+}
+
 /* ---------- 窄屏 ---------- */
 
 @media (max-width: 760px) {
