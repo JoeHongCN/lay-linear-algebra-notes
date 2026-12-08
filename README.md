@@ -29,8 +29,20 @@
 | [2.3 Characterization of Invertible Matrices](<第二章/2.3 Characterization of Invertible Matrices.md>) | 可逆矩阵定理（十二条等价命题） |
 | [2.4 Partitioned Matrices](<第二章/2.4 Partitioned Matrices.md>) | 分块运算、列-行展开、分块求逆 |
 | [2.5 Matrix Factorizations](<第二章/2.5 Matrix Factorizations.md>) | LU 分解及算法 |
+| [2.6 The Leontief input-output model](<第二章/2.6 The Leontief input-output model.md>) | 列昂惕夫投入产出模型 |
+| [2.7 Applications to Computer Graphics](<第二章/2.7 Applications to Computer Graphics.md>) | 计算机图形学：点的表示、齐次坐标 |
+| [2.8 Subspaces](<第二章/2.8 Subspaces.md>) | 子空间、列空间与零空间、子空间的基 |
+| [2.9 Dimension and Rank](<第二章/2.9 Dimension and Rank.md>) | 坐标系、维数、秩与可逆矩阵定理 |
+| [Concepts from exercise](<第二章/Concepts from exercise.md>) | 习题里冒出来的概念：幂零矩阵、Pauli 自旋矩阵、Vandermonde 矩阵 |
 | [Chapter 02 Summary](<第二章/Chapter 02 Summary.md>) | 第二章总结、等价说法、与第一章的接口 |
 | [思考题](<第二章/思考题.md>) | 整理笔记时攒下的问题 |
+
+### 第三章 行列式
+
+| 文件 | 内容 |
+|---|---|
+| [Lead-in](<第三章/Lead-in.md>) | 这一章要解决什么问题 |
+| [3.1 Introduction to Determinants](<第三章/3.1 Introduction to Determinants.md>) | 行列式的定义与余子式展开 |
 
 ### 单篇
 
@@ -45,7 +57,8 @@
 | 章节 | 已成稿 | 未写 |
 |---|---|---|
 | 第一章 | 1.5–1.10、总结 | 1.1–1.4 |
-| 第二章 | 2.1–2.5、总结、思考题 | 2.6–2.9 |
+| 第二章 | 2.1–2.9、总结、思考题、习题概念 | — |
+| 第三章 | Lead-in、3.1 | 3.2 及以后 |
 | 第五章 | — | 全部 |
 
 ## 关于图片

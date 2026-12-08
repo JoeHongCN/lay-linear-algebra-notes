@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 Introduction to Determinants</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第三章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout">
+
+<main>
+<h1 id="31-introduction-to-determinants">3.1 Introduction to Determinants<a class="anchor" href="#31-introduction-to-determinants">#</a></h1>
+<p>回忆我们在 <a href="../第二章/2.2%20The%20inverse%20of%20a%20matrix.html">2.2 The inverse of a matrix</a> 中给出的对于一个 \(2\times 2\) 矩阵定义的行列式。那时我们说，这个行列式的值 <strong>决定</strong> 着一个矩阵是否是可逆的。<br>现在，我们要推广这个概念——当阶数更高的时候，我们能否通过计算矩阵的某个值的方式来判断矩阵是否可逆呢？答案是肯定的。书上给出了三阶行列式的一个推导：核心思路就是做 <em>REF</em>，然后利用可逆矩阵定理。</p>
+<p><img src="../images/p0197-177_72_529_282.png" alt="课本 p.197"></p>
+<p>最后得到行列式的值为：</p>
+<div class="math">\[\begin{aligned}
+\Delta  &amp; = a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31} \\
+ &amp; =a_{11}\det \begin{bmatrix}
+ a_{22} &amp; a_{23} \\
+a_{32} &amp; a_{33}
+ \end{bmatrix}-a_{12}\det \begin{bmatrix}
+ a_{21} &amp; a_{23} \\
+ a_{31} &amp; a_{33}
+ \end{bmatrix}+a_{13}\det \begin{bmatrix}
+ a_{21} &amp; a_{22} \\
+ a_{31} &amp; a_{32}
+ \end{bmatrix} \\
+  &amp; =a_{11}\det A_{11}-a_{12}\det A_{12}+a_{13}\det A_{13} \\
+  &amp; =a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}
+\end{aligned}\]</div>
+<p>这里其实给出的是一个行列式的 <strong>递归定义</strong>：</p>
+<p><img src="../images/p0198-224_81_572_194.png" alt="课本 p.198"></p>
+<p>我们的第四个表示用到了 <em>(i, j)- cofactor</em>的定义，\(C_{ij} = (-1)^{i+j}\det A_{ij}\)<br>利用这个概念，我们不止可以按照第一行展开，还可以按照任意一行/任意一列展开：</p>
+<p><img src="../images/p0199-104_261_527_380.png" alt="课本 p.199"></p>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>

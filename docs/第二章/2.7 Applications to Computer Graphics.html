@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.7 Applications to Computer Graphics</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第二章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout">
+
+<main>
+<h1 id="27-applications-to-computer-graphics">2.7 Applications to Computer Graphics<a class="anchor" href="#27-applications-to-computer-graphics">#</a></h1>
+<p>这一节我们将介绍线性代数在计算机图像学中的应用。<br>其实主要就是这么几个部分：</p>
+<h3 id="怎么表示点">怎么表示点？<a class="anchor" href="#怎么表示点">#</a></h3>
+<p>这个看起来很简单啊。单个点我们可以用 \((x,y)\) 表示，多个点我们就很自然地用一个矩阵表示就好了，比如书上的这个例子：</p>
+<p><img src="../images/p0172-59_69_583_238.png" alt="课本 p.172"></p>
+<p>当然，如果要表示这个大写字母 N，我们肯定还要说明这几个点之间是怎么连接的，但是我们暂且忽略。</p>
+<blockquote class="alert important" data-kind="重要"><p class="callout-title">重要</p><p>图形对象 <em>graphical objects</em> 采用一个直线段的集合来表示的原因是计算机图形学的标准变换可以把一个直线段映射到另一个直线段。（详见 <a href="../第一章/1.8%20Introduction%20to%20Linear%20Transformations.html">1.8 Introduction to Linear Transformations</a>）。这样当我们把点变换过去之后，只需要连线就可以得到完整的图形了。</p></blockquote>
+<p>但是采取这样的表示方式有一个最大的问题：<strong>因为平移不是线性变换，所以你不能用一个矩阵来表示平移。</strong> 为了解决这个问题，我们引入了齐次坐标 <em>homogeneous coordinates</em> 的概念。</p>
+<h3 id="homogeneous-coordinates">Homogeneous Coordinates<a class="anchor" href="#homogeneous-coordinates">#</a></h3>
+<p>这个解决方案的核心是多引入一维。比如，我们可以这样表示一个二维的坐标 \((x,y) \mapsto (x,y,1)\)，这样我们就可以通过一个 \(3\times 3\) 的矩阵做变换了。具体的，如果一个变换 \(A\) 本身就可以在不引入 <em>Homogeneous Coordinates</em> 的情况下做到，那么它的变换矩阵总是可以被写成下面这样：</p>
+<div class="math">\[\begin{bmatrix}
+A &amp; 0 \\
+0^T &amp; 1
+\end{bmatrix}\]</div>
+<p>而如果是平移一个向量 \(\mathbf{p}\)，那么它的变换矩阵总是可以被写成下面这样：</p>
+<div class="math">\[\begin{bmatrix}
+I &amp; \mathbf{p} \\
+\mathbf{0^T} &amp; 1
+\end{bmatrix}\]</div>
+<p>如果我们要表示的点是三维的，那么我们可以这样表示 \((x,y,z) \mapsto (X,Y,Z,H)\)，它的还原方式是：</p>
+<div class="math">\[x=\frac{X}{H}, y=\frac{Y}{H},z=\frac{Z}{H}\]</div>
+<p>一个同样的点可以对应多个齐次坐标（对于二维其实也一样）。大致来说变换矩阵和二维的规则差不多，只不过这里多了一个变换：<em>Perspective projection</em>。<br>因为我们在二维的电脑屏幕上展示一个三维物体的时候总是要把它投影到我们的电脑屏幕上，想象一个位于 \((0,0,d)\) 的光源将要把一个三维的物体投影到 \(x-y\) 平面上。那么我们应该怎样变换呢？通过一些相似我们可以得到这个变换矩阵应该是：</p>
+<div class="math">\[P = \begin{bmatrix}
+1 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; -\frac{1}{d} &amp; 1
+\end{bmatrix}\]</div>
+<p>当然，如果我们先做一个变换 \(A_{1}\)，再做一个变换 \(A_{2}\)，那么总效果理应是 \(A_{2}A_{1}\)。<br>另外一个说明是，如果我们打算绕着一个非原点的点\(\mathbf{p}\)做旋转，一个比较直接的方式是：先平移 \(-\mathbf{p}\)，做旋转，然后再平移 \(\mathbf{p}\)。<br>以及，我们可以以一个更快的速度做旋转。一般来说，一个二维的旋转我们需要乘四次，但是我们也可以这样做一个矩阵分解：</p>
+<div class="math">\[A_{1}=\begin{bmatrix}
+1 &amp; 0 &amp; 0 \\
+\sin \phi &amp; \cos \phi &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}
+,A_{2} = \begin{bmatrix}
+\sec \phi &amp; -\tan \phi &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}\]</div>
+<p>然后通过 \(A_{2}A_{1}\) 来加快计算速度。<br>或者我们把它变成三个剪切变换：</p>
+<div class="math">\[\begin{bmatrix}
+1 &amp; -\tan \frac{\phi}{2} &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 \\
+\sin \phi &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}
+\begin{bmatrix}
+1 &amp; -\tan \frac{\phi}{2} &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}\]</div>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>

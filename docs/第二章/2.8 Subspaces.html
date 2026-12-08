@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.8 Subspaces</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第二章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout">
+
+<main>
+<h1 id="28-subspaces">2.8 Subspaces<a class="anchor" href="#28-subspaces">#</a></h1>
+<p>标题中的 <strong>Subspaces</strong> 其实具体指的是 \(ℝ^n\) 的子空间。<br>这是一个很有用的概念，它将会在后面无数次的出现。<br>所以，我们先给它一个定义：<br>一个 \(ℝ^n\) 的子空间是一个任意的满足下面三个性质的 \(ℝ^n\) 的子集：</p>
+<ul><li>包含零向量</li><li>对加法封闭</li><li>对数乘封闭</li></ul>
+<p>有几个比较简单的有关 <em>subspace</em> 的事实：</p>
+<ul><li>任意的一个 \(\mathrm{Span}\{\mathbf{v_{1}},\mathbf{v}_{2},\dots,\mathbf{v}_{p}\}\) 都是一个子空间（如果你忘了 Span 是什么可以回顾 1.1 Systems of Linear Equations）</li><li>全集和只包含零向量的集合也是子空间。</li></ul>
+<h3 id="column-space-and-null-space-of-a-matrix">Column Space and Null Space of a Matrix<a class="anchor" href="#column-space-and-null-space-of-a-matrix">#</a></h3>
+<p>下面的两个子空间都是和矩阵相关的概念。<br>我们先来看看 <em>Column Space</em> 的定义：<br>矩阵 A 的 <em>Column Space</em> 就是它的所有列的线性组合形成的集合。记作 Col A。<br>再来看看 <em>Null Space</em> 的定义：<br>矩阵 A 的 <em>null space</em> 就是所有齐次方程 \(A\mathbf{x}=\mathbf{0}\) 的解构成的集合（有关齐次方程可以看 <a href="../第一章/1.5%20Solution%20Sets%20of%20Linear%20Systems.html">1.5 Solution Sets of Linear Systems</a>）。记作 Nul A<br>容易验证，Nul A 是一个 \(ℝ^n\) 的子空间。（不妨逐一验证性质）。<br>注意到这两个概念并不要求 A 是一个方阵。</p>
+<h3 id="basis-for-a-subspace">Basis for a Subspace<a class="anchor" href="#basis-for-a-subspace">#</a></h3>
+<p>下面我们来介绍基 <em>basis</em> 的概念。<br>\(ℝ^n\)的子空间 H 的一组基是一个集合，这个集合里的元素满足下面两个性质：</p>
+<ul><li>彼此线性无关</li><li>张开 H</li></ul>
+<p>由可逆矩阵定理 (<a href="2.3%20Characterization%20of%20Invertible%20Matrices.html">见2.3</a>)，我们可以知道：任意一个可逆的 \(n \times n\) 的矩阵的列就是一个 \(ℝ^n\) 的基，这里面比较特殊的是单位矩阵。记它的列分别为\(e_{1},e_{2},\dots,e_{n}\) 这一组基就被称为是 <em>Standard basis</em><br>下面是一个算例，告诉我们怎么由 <a href="../第一章/1.5%20Solution%20Sets%20of%20Linear%20Systems.html">1.5 Solution Sets of Linear Systems</a> 中学到的标准的齐次方程的解法得到 Nul A 的一组基。</p>
+<p><img src="../images/p0183-177_314_531_649.png" alt="课本 p.183"></p>
+<p>在这之后是一个很有意思的定理。继我们找到 Nul A 的一组基之后，我们还能找到 Col A 的一组基。</p>
+<p><img src="../images/p0184-143_286_572_318.png" alt="课本 p.184"></p>
+<p>这也是很有意思的。它的核心想法是：在行简化至 RREF 的过程当中，虽然 <em>entries</em> 发生了极大的变化，但是 A 的各列之间的线性相关关系并没有发生变化。不过要注意的一点是，我们要用的 <em>pivot columns</em> 是 <em>of matrix A</em> 的，而不是 RREF(A)的。</p>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead-in</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第三章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout">
+
+<main>
+<h1 id="lead-in">Lead-in<a class="anchor" href="#lead-in">#</a></h1>
+<p>这一章的引入是有关于小质量物体测量的。我们暂时可以略过大部分的细节，集中于它的结论： <strong>设计矩阵的行列式的值越大，这个称量就越精确</strong><br>我们将会在 <a href="3.1%20Introduction%20to%20Determinants.html">3.1 Introduction to Determinants</a> 中初步了解行列式的概念，在 3.2 节 中推导出矩阵可逆的一个判据，这个判据会在第五章被反复使用。3.3 节 会指出行列式怎么反映一个线性变换对面积的改变，这个想法会在推导多元微积分的雅可比变换的时候起到关键作用。</p>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.9 Dimension and Rank</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第二章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout has-toc">
+<aside class="toc"><h4>本页目录</h4><ul>
+<li><a href="#coordinate-systems" class="d3">Coordinate Systems</a></li>
+<li><a href="#the-dimension-of-a-subspace" class="d3">The Dimension of a Subspace</a></li>
+<li><a href="#rank-and-the-invertible-matrix-theorem" class="d3">Rank and the Invertible Matrix Theorem</a></li>
+</ul></aside>
+<main>
+<h1 id="29-dimension-and-rank">2.9 Dimension and Rank<a class="anchor" href="#29-dimension-and-rank">#</a></h1>
+<p>这一节我们将会继续对子空间和子空间的基进行一个讨论。我们将引入一个有用的概念：这就是 <strong>维度</strong> <em>dimension</em> 的概念。</p>
+<h3 id="coordinate-systems">Coordinate Systems<a class="anchor" href="#coordinate-systems">#</a></h3>
+<p>我们为子空间\(H\)选择一组基，而不是一个能张开 \(H\) 的向量集合的原因，是因为对于每一个 \(H\) 中的向量来说，它都只能被写成唯一的基的线性展开。这里有两个要指出的点：</p>
+<ul><li>有唯一性的核心原因是 <strong>线性无关</strong></li><li>能够表示的核心原因是 <em class="cjk">几个向量能张开这个子空间</em>。</li></ul>
+<p>然后既然这个表示是 <strong>唯一的</strong>，我们就会有这样一个定义：</p>
+<p><img src="../images/p0188-224_558_572_696.png" alt="课本 p.188"></p>
+<p>我们称之为 <em>coordinates of x relative to the basis B</em>，也就是 \(\mathbf{x}\) 基于 \(\mathcal{B}\) 的一个坐标。然后如果我们把这个坐标写成向量形式，我们就称它为 <em>coordinate vector of x (relative to B)</em> 或者是 <em>B-coordinate vector of x</em>。<br>当 \(H\) 的基的数目\(p\)少于 \(n\) 时，我们会发现，在这个时候，尽管 \(H\) 中的每一个向量都是在 \(ℝ^n\) 中的（也就是每一个向量事实上都有 n 个元素），但是我们可以用少于 \(n\) 个数来描述它。<br>这其实意味着这个子空间，尽管它是在 \(ℝ^n\) 中，其性质更像 \(ℝ^p\)，事实上，我们的 \([\mathbf{x}]_{\mathcal{B}}\) 其实是一个 \(ℝ^p\) 的向量，我们的 \(\mathbf{x}\mapsto [\mathbf{x}]_{\mathcal{B}}\) 的这个映射其实是一个从 \(ℝ^n\) 映射到 \(ℝ^p\) 的映射。注意到这个映射有如下两个性质：</p>
+<ul><li>这个映射是一一的</li><li>这个映射不会改变线性组合。</li></ul>
+<p>我们把这种联系 <em>correspondence</em> 称作同构 <em>isomorphism</em>，然后我们称 \(H\) 和 \(ℝ^p\) 是同构的 <em>isomorphic</em>。<br>我们会在第四章的 4.4 节 更加深入地学习。（正如我们在 线性代数/第二章/Lead-in 中说的，这个内容足以让你跳过第四章的内容来直接学习后面的 5、6、7 章，但是，更加深入的内容肯定是要看第四章的内容的）。</p>
+<h3 id="the-dimension-of-a-subspace">The Dimension of a Subspace<a class="anchor" href="#the-dimension-of-a-subspace">#</a></h3>
+<p>这个所谓的 <strong>维数</strong> <em>dimension</em> 其实就是基向量的个数。<br>当然，在这样定义的时候，我们就已经认为：即使一个子空间 \(H\) 可以有无数种基的选择，但是基向量的个数是由子空间唯一决定的。<br>我们比如说，可以给出这样的一个证明（Exercise 35,36）<br>首先，假设 \(\mathbf{b_{1}},\mathbf{b_{2}},\dots,\mathbf{b_{p}}\) 能够张开子空间 \(H\)。然后假设 \(\mathbf{a_{1},a_{2},\dots,a_{q}}\) 也能张开这个子空间 \(H\)，但是 \(q>p\)，这样我们应该能说明 \(\mathbf{a_{1},a_{2},\dots,a_{q}}\) 是线性相关的（注意其实我们没有要求 \(b_{n}\) 有怎样的性质。）<br>首先我们能做的第一件事情是：我们可以利用前面讲的事实，将 \(\mathbf{a}_{j}\) 用 \(\mathbf{b_{1}},\mathbf{b_{2}},\dots,\mathbf{b_{p}}\) 来表示。也就是：</p>
+<div class="math">\[\mathbf{a}_{j} = B\mathbf{c}_{j}\]</div>
+<p>这里的 \(B=\begin{bmatrix}\mathbf{b_{1}} & \mathbf{b_{2}} & \dots & \mathbf{b}_{p}\end{bmatrix}\)。<br>然后如果我们要证明向量之间的线性相关，我们事实上只需要说明由它们构成的矩阵的齐次线性方程不只有平凡解，也就是说对于这样一个矩阵 \(A=\begin{bmatrix}\mathbf{a_{1}} & \mathbf{a_{2}} & \dots  & \mathbf{a}_{q}\end{bmatrix}\)，\(A\mathbf{x}=\mathbf{0}\) 不只有唯一解。事实上，我们可以想到：由于我们可以用 B 来表示 \(a_{j}\)，这个性质等价于对这样的一个矩阵 \(C = \begin{bmatrix}\mathbf{c_{1}} & \mathbf{c_{2}} & \mathbf{\dots} & \mathbf{c}_{q}\end{bmatrix}\)，\(C\mathbf{x}=\mathbf{0}\) 有非零解。当然，我们需要说明这一点，而这一点是显然的：注意到我们有 \(q\) 个 \(ℝ^p\) 的向量而 \(q>p\)！于是 \(C\mathbf{x}=\mathbf{0}\) 有非零解。我们不妨设这个解为 \(\mathbf{u}\)<br>而这个 \(\mathbf{u}\) 也是 \(A\mathbf{x}=\mathbf{0}\) 的解。事实上这是显然的，代入即可（\(B\mathbf{c}_{i}u_{i}=\mathbf{0}\)）<br>所以，如果 \(\mathcal{A},\mathcal{B}\) 都是一组基，由于它们都是线性无关的，所以它们基向量的个数都相同。</p>
+<p><img src="../images/p0189-178_493_527_545.png" alt="课本 p.189"></p>
+<p>然后是几个性质：</p>
+<ul><li>Nul A 的维数是\(A\mathbf{x}=0\)的自由变量的个数</li><li>Col A 的维数是 REF(A)的 <em>pivot column</em> 的个数（这被称为矩阵的秩 <em>rank</em> ）。</li><li>Nul A + Col A = m（对于一个\(n\times m\)的矩阵而言）</li></ul>
+<p>后面两条有两个图：</p>
+<p><img src="../images/p0189-178_326_527_368.png" alt="课本 p.189"></p>
+<p><img src="../images/p0190-140_568_572_616.png" alt="课本 p.190"></p>
+<p>但是其实 <em>The Rank Theorem</em> 不止这一条。你可以在 4.6 节 找到更多的内容。<br>我们接下来将会引入 <em>The Basis Theorem</em>，</p>
+<p><img src="../images/p0190-143_425_572_497.png" alt="课本 p.190"></p>
+<p>这一个定理的证明会在 4.5 节，不过说实话，一个直观的理解是：这个 \(p\) 维子空间和一个 \(ℝ^p\) 是同构的。那确实很有道理。</p>
+<h3 id="rank-and-the-invertible-matrix-theorem">Rank and the Invertible Matrix Theorem<a class="anchor" href="#rank-and-the-invertible-matrix-theorem">#</a></h3>
+<p><img src="../images/p0190-156_197_572_335.png" alt="课本 p.190"></p>
+<p>我并不会给出书上对这个定理的证明，因为（事实上）大部分都很显然。这里比较有意思的是它给出的 <strong>Numerical Notes</strong></p>
+<p><img src="../images/p0191-177_457_526_635.png" alt="课本 p.191"></p>
+<p>这里提到的核心是：我们在这里提到的很多算法都不适用于计算机的计算。比如矩阵秩的确定。化简然后去计算 <em>pivot column</em> 会遇到浮点数的精度问题，所以真正的应用是通过 <em>singular value decomposition</em> 做的，我们将会在 7.4 节 中讨论它。</p>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>

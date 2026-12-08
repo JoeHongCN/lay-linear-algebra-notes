@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.6 The Leontief input-output model</title>
+<link rel="stylesheet" href="../style.css?v=1792322686">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+          processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script>
+(function () {
+  var srcs = [
+    "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+    "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js",
+    "https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"
+  ];
+  var i = 0;
+  function fail() {
+    var d = document.createElement("div");
+    d.className = "mathwarn";
+    d.textContent = "公式没能加载：连不上任何一个 CDN。文字、图片、排版不受影响。";
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function next() {
+    if (i >= srcs.length) { fail(); return; }
+    var s = document.createElement("script");
+    s.src = srcs[i++];
+    s.async = true;
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="crumbs"><a href="../index.html">← 线性代数笔记</a> <span class="sep">›</span> 第二章</div>
+  <button id="theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+</nav>
+<div class="layout">
+
+<main>
+<h1 id="26-the-leontief-input-output-model">2.6 The Leontief input-output model<a class="anchor" href="#26-the-leontief-input-output-model">#</a></h1>
+<p>本节应该着重介绍线性代数的一个具体的应用。也就是它在 Leontief 的 <em>Input-Output Model</em> 中的应用。<br>我们假设一个国家的经济可以被分成 \(n\) 个部门，这每个部门都生产一些商品或者服务。<br>不过通读下来其实这一章的重点不在这个模型具体是怎么工作上，而是通过这个模型引申出的一些概念。<br>所以我们甚至将会很快地看过这个模型，主要是这个模型的思想其实和我们在 <a href="../第一章/1.6%20Applications%20of%20Linear%20Systems.html">1.6 Applications of Linear Systems</a> 中看到的没有什么区别。整个模型的核心是这样一个方程：</p>
+<div class="math">\[\mathbf{x} = C\mathbf{x}+\mathbf{d}\]</div>
+<p>这个方程说的是什么意思呢？就是我们整个国家可以分为两个大的部分，一部分是所谓的 <strong>sector</strong>，也就是部门，这一部分消耗一定的资源，生产一定的资源。另一部分是消费端，也就是只消耗资源，不生产资源。那么我们记 \(x\) 是部门生产的总资源，\(\mathbf{d}\) 是消费端消耗的总资源。这样就会得到上面那个方程。\(C\) 是一个 <em>consumption matrix</em>，记录生产资源消耗的资源。一个例子是：</p>
+<p><img src="../images/p0167-221_593_479_704.png" alt="课本 p.167"></p>
+<p>我们看起来可以很轻松的反解出这个 \(x\) 来，这就是我们应该让部门生产的资源。主要是 \(C\) 根据它的概念就一定是一个方阵。所以我们可以这样表示 \(\mathbf{x}\)：</p>
+<div class="math">\[\mathbf{x} = (I-C)^{-1}\mathbf{d}\]</div>
+<p>但是看起来这只是一个形式上的解，或者说是理论上的解，因为 \(\mathbf{x}\) 可能含有负的元素，而我们显然不能生产负的资源。<br>怎么办呢？这里就可以用到一个定理。在用这个定理之前，先引入一个概念：<em>column sum</em>，它其实是一个针对矩阵列的概念而不是一个针对矩阵的概念，内容也很简单，就是求和。</p>
+<p><img src="../images/p0168-142_302_572_422.png" alt="课本 p.168"></p>
+<p>这里有这样一些要求：</p>
+<ul><li>\(C,\mathbf{d}\)中的元素都非负</li><li>\(C\)的每一列的 <em>column sum</em>都小于 1</li></ul>
+<p>它保证两件事：</p>
+<ul><li>\((I-C)^{-1}\)存在</li><li>\(\mathbf{x}\) 不仅唯一，而且元素均非负。</li></ul>
+<p>这确实很神奇，不是吗？并不是很 <strong>trivial</strong> 的那种定理。<br>我们是怎么说明它是对的呢？是通过下面的一个讨论。<br>首先，其实在一开始生产的时候，工厂（这里用这个词泛指前面的部门）只能看到最后的需求 \(\mathbf{d}\)，所以一开始它们的选择是 \(\mathbf{x}= \mathbf{d}\)，于是它们发现自己还需要生产 \(Cx=Cd\) 的东西，于是它们的生产量变成了 \(\mathbf{x} = \mathbf{d}+C\mathbf{d}\)，这样又带来了一个 \(C^2\mathbf{d}\) 的缺口……就这样一直下去，它们最后要生产的 \(x\) 就变成了下面这样：</p>
+<div class="math">\[\begin{aligned}
+\mathbf{x}  &amp; = \mathbf{d}+C\mathbf{d}+C^2\mathbf{d}+C^3\mathbf{d}+\dots \\
+ &amp; =(I+C+C^2+C^3+\dots)\mathbf{d}
+\end{aligned}\]</div>
+<p>考虑下面这个恒等式：</p>
+<div class="math">\[(I-C)(I+C+C^2+\dots+C^m) = I-C^{m+1}\]</div>
+<p>我们可以说明，如果 \(C\) 的 <em>column sum</em> 都严格小于 1. 那么 \(I-C\) 可逆，\(C^m\) 在 \(m\) 足够大的时候趋于一个零矩阵，于是我们就有了一个好的表述 \((I-C)^{-1}\) 的方式，也就是：</p>
+<div class="math">\[(I-C)^{-1} \approx I+C+C^2+C^3+\dots+C^m\]</div>
+<p>当然这要求 \(C\) 的 <em>column sum</em> 都严格小于 1。<br>在实际的计算中，这个是一个相当好的近似。\(m\) 不需要很大就可以得到一个相当精确的值。<br>那么显然，如果 \(C,\mathbf{d}\) 都非负，那 \(\mathbf{x}\) 的元素也非负。</p>
+<p class="back"><a href="../index.html">↑ 返回目录</a></p>
+</main>
+</div>
+<button id="top" title="回到顶部" aria-label="回到顶部">↑</button>
+<script src="../app.js?v=1792251181"></script>
+</body>
+</html>
